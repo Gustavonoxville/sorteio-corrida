@@ -5,6 +5,7 @@ import { createBalls, balls, tickFailsafe } from './balls.js';
 import { startRenderer, stopRenderer, resetCamera, setRaceStartTime, clearRaceTime, retireTrail, setWinnerCount, setBroadcastMode } from './renderer.js';
 import { checkFinishLine, renderRanking, getSortedRanking } from './ranking.js';
 import { showScreen, runCountdown, showPodium } from './ui.js';
+import { findAilton, boostAilton } from './ailton.js';
 
 let state         = 'INPUT';
 let finishedCount = 0;
@@ -246,6 +247,9 @@ function onFrame(now) {
         ? (isLeader ? FR_SLOW : FR_FAST)
         : FR_NORMAL;
     }
+
+    // 3) Lei Ailton — depois do balanceamento, para ele nunca ser freado
+    boostAilton(findAilton(balls));
   } else if (state === 'DROP_INTRO' || state === 'COUNTDOWN') {
     renderRanking(now);
   }

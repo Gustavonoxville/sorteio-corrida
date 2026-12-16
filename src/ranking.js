@@ -1,12 +1,13 @@
 import { balls } from './balls.js';
 import { FINISH_Y } from './track.js';
+import { canFinish } from './ailton.js';
 
 const rankingEl = document.getElementById('ranking-list');
 let lastRenderTime = 0;
 
 export function checkFinishLine(onFinish) {
   for (const ball of balls) {
-    if (ball.finishPos === null && ball.body.position.y >= FINISH_Y) {
+    if (ball.finishPos === null && ball.body.position.y >= FINISH_Y && canFinish(ball, balls)) {
       const pos = balls.filter(b => b.finishPos !== null).length + 1;
       ball.finishPos = pos;
       onFinish(ball, pos);
